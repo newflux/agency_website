@@ -23,7 +23,9 @@ module.exports = async (req, res) => {
     method: 'POST',
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: CONTACT_FROM, to: [CONTACT_TO], reply_to: email,
+      // the sender must be our own verified address; the visitor's name rides on it, and Reply goes to them
+      from: `"${name.replace(/["\\<>\r\n]/g, '')} via Mohini" <${(CONTACT_FROM.match(/<([^>]+)>/) || [, CONTACT_FROM])[1].trim()}>`,
+      to: [CONTACT_TO], reply_to: email,
       subject: `${kind}: ${name.replace(/[\r\n]/g, ' ')}`,
       html: `<p><b>${esc(kind)}</b> from ${esc(name)} &lt;${esc(email)}&gt;</p>`
         + (services.length ? `<p>Needs: ${services.map(esc).join(', ')}</p>` : '')
