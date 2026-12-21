@@ -641,3 +641,11 @@ h = open(hp, encoding='utf-8').read()
 a, b = h.index('<!-- head:start -->'), h.index('<!-- head:end -->')
 open(hp, 'w', encoding='utf-8').write(h[:a] + '<!-- head:start -->\n' + home_head + '\n' + h[b:])
 print('/ (footer)')
+
+# the not-found page: hosts serve 404.html with a real 404 status (without it, Cloudflare Pages answers every
+# unknown address with the home page). Written after the sitemap, so it never lands in it.
+page('404/', '', f'Page not found · {STUDIO}', 'This page does not exist.',
+     '''<div class="page-head"><p class="label">404</p><h1>Nothing <em>here.</em></h1>
+<p>The page you were looking for has moved or never existed.</p>
+<p><a class="btn-line" href="/">Back to the home page →</a></p></div>''', ask=False)
+os.replace(ROOT + '404/index.html', ROOT + '404.html'); os.rmdir(ROOT + '404')
