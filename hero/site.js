@@ -77,7 +77,9 @@
       o.font = '100px "Instrument Serif", serif'; o.letterSpacing = '-2px';
       const S = 100 * H / o.measureText('Mohini').actualBoundingBoxAscent * .97;   // cap height fills the box
       o.font = `${S}px "Instrument Serif", serif`; o.letterSpacing = `${-S * .03}px`; o.fillStyle = CREAM;
-      o.fillText('Mohini', 0, H - 1);
+      const x0 = Math.round((W - o.measureText('Mohini').width) / 2);   // centred; "Sri" sits over the M
+      o.fillText('Mohini', x0, H - 1);
+      const sri = cv.parentElement.querySelector('.foot__sri'); if (sri) sri.style.left = x0 + 'px';
       C = Math.max(3, Math.round(S / 70));
       const d = o.getImageData(0, 0, W, H).data; cells = [];
       let s = 7; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
