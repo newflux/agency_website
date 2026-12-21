@@ -277,7 +277,7 @@ def footer():
       <div><p class="label">Reach us</p><ul>{"".join(f"<li>{x}</li>" for x in contact_lines())}<li>Bengaluru, India</li></ul></div>
     </nav>
   </div>
-  <p class="foot__word" aria-hidden="true">{STUDIO}</p>
+  <p class="foot__word" aria-hidden="true"><span class="foot__sri">Sri</span><canvas></canvas></p>
   <div class="foot__row"><span>© 2026 {STUDIO}</span><span>Made with patience in Bengaluru</span><a href="#top" onclick="window.lenis?lenis.scrollTo(0):scrollTo({{top:0,behavior:'smooth'}});return false">Back to top ↑</a></div>
 </footer>'''
 

@@ -7,7 +7,10 @@
   const walk = document.getElementById('work');
   if (!walk) return;
   const POSES = 7;                                   // intro, five project stops, outro
-  const clip = n => `img/walk/${n}.mp4`;
+  // portrait phones see only a slice of the frame: they get clips cropped to that slice at 30 fps (img/walk/p/),
+  // about a fifth of the decoding, which is what made the walk stutter there
+  const slim = matchMedia('(orientation: portrait) and (max-aspect-ratio: 3/4)').matches;
+  const clip = n => `img/walk/${slim ? 'p/' : ''}${n}.mp4`;
   const box = walk.querySelector('.walk__clips');
   const stops = [...walk.querySelectorAll('.stop')];
   const intro = walk.querySelector('.walk__intro'), outro = walk.querySelector('.walk__outro');

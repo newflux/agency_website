@@ -200,8 +200,10 @@ body.inner main { background: var(--ground); }
 .foot__cols ul { list-style: none; display: grid; gap: 7px; font-size: 15px; }
 .foot__cols a { opacity: .85; }
 .foot a:hover { color: var(--red); opacity: 1; }
-/* the name, edge to edge: "Mohini" sets 2.21em wide in Instrument Serif at -.04em */
-.foot__word { align-self: end; font: 400 calc((100vw - 96px) / 2.21)/.8 var(--serif); letter-spacing: -.04em; margin-bottom: -.06em; white-space: nowrap; color: #fff4e8; }
+/* the name as a pixel grid (site.js), with "Sri" written in by hand above the M */
+.foot__word { position: relative; align-self: end; height: min(15vw, 30vh); margin-top: 6vh; }
+.foot__word canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.foot__sri { position: absolute; left: .1em; bottom: 100%; margin-bottom: -.32em; font: 400 min(7.6vw, 15vh)/1 'Reenie Beanie', cursive; color: var(--red); transform: rotate(-7deg); transform-origin: left bottom; }
 .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; opacity: .6; padding-top: 18px; border-top: 1px solid rgba(255,244,232,.14); }
 
 /* proof on the social service: the pixel counter and the two dashboards */
@@ -281,7 +283,6 @@ canvas.counter { display: block; width: 100%; height: clamp(90px, 11vw, 180px); 
 .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .split .w > span { display: inline-block; transform: translateY(105%); transition: transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 55ms); }
 .split.go .w > span { transform: none; }
-.foot__word.split .w > span { transition-duration: .9s; transition-delay: calc(var(--k) * 28ms); }
 /* pictures open from the bottom edge and settle as they arrive */
 .rv .media, .rv.media { clip-path: inset(14% 0 0 0 round 6px); transition: clip-path 1.3s cubic-bezier(.2,.8,.2,1); }
 .rv.in .media, .rv.in.media { clip-path: inset(0 0 0 0 round 6px); }
@@ -371,7 +372,8 @@ a:hover .arr--out { transform: translate(3px, -3px); }
 @media (max-width: 860px) { .post__body, .post__end { margin-left: 0; } .post__body p, .post__body li { font-size: 17px; } .nav__svc { columns: 1; } }
 /* phones: the footer wordmark fits the width; the link columns sit two by two */
 @media (max-width: 860px) {
-  .foot__word { font-size: calc((100vw - 36px) / 2.21); }
+  .foot__word { height: 27vw; margin-top: 14vw; }
+  .foot__sri { font-size: 14vw; }
   .foot__cols { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
   .foot__cols > div:last-child { grid-column: 1 / -1; }
   .foot__row { flex-direction: column; gap: 6px; padding-left: 0; }

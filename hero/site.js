@@ -61,10 +61,61 @@
   };
   if (!reduce) {
     document.querySelectorAll('.inner h1, .seq__line, .next__text h2').forEach(el => split(el));
-    document.querySelectorAll('.foot__word').forEach(el => split(el, 'char'));
     const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); sio.unobserve(e.target); } }), { threshold: .3 });
     document.querySelectorAll('.split').forEach(el => sio.observe(el));
   }
+
+  // the footer's name, set as a pixel grid like the hero's headline: the pixels fly in and lock into "Mohini" when the
+  // footer comes into view, and the cursor pushes them aside
+  document.querySelectorAll('.foot__word canvas').forEach(cv => {
+    const g = cv.getContext('2d'), CREAM = '#fff4e8';
+    let W, H, C, dpr, cells = [], off, t0 = null, mx = null, my = null, raf = 0, seen = false;
+    const build = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const o = (off = document.createElement('canvas')).getContext('2d'); off.width = W; off.height = H;
+      o.font = '100px "Instrument Serif", serif'; o.letterSpacing = '-2px';
+      const S = 100 * H / o.measureText('Mohini').actualBoundingBoxAscent * .97;   // cap height fills the box
+      o.font = `${S}px "Instrument Serif", serif`; o.letterSpacing = `${-S * .03}px`; o.fillStyle = CREAM;
+      o.fillText('Mohini', 0, H - 1);
+      C = Math.max(3, Math.round(S / 70));
+      const d = o.getImageData(0, 0, W, H).data; cells = [];
+      let s = 7; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+      for (let y = 0; y < H - C; y += C) for (let x = 0; x < W - C; x += C)
+        if (d[((y + (C >> 1)) * W + x + (C >> 1)) * 4 + 3] > 120) cells.push({ x, y, r: r(), sx: r() * W, sy: (r() - .5) * H * 3 });
+      o.clearRect(0, 0, W, H);
+      for (const c of cells) o.fillRect(c.x, c.y, C - 1, C - 1);
+    };
+    const draw = now => {
+      raf = 0;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.fillStyle = CREAM;
+      const p = reduce || t0 == null ? 1 : Math.min(1, (now - t0) / 1600);
+      if (p < 1) {   // fly in
+        for (const c of cells) {
+          const k = Math.min(1, Math.max(0, (p - c.r * .35) / .65)), e = 1 - (1 - k) ** 4;
+          g.fillRect(Math.round((c.sx + (c.x - c.sx) * e) / C) * C, Math.round((c.sy + (c.y - c.sy) * e) / C) * C, C - 1, C - 1);
+        }
+        raf = requestAnimationFrame(draw); return;
+      }
+      g.drawImage(off, 0, 0, W, H);
+      if (mx == null) return;
+      const R = Math.max(90, H * .4);
+      for (const c of cells) {
+        const dm = Math.hypot(c.x - mx, c.y - my); if (dm > R * (.55 + .45 * c.r)) continue;
+        const k = (1 - dm / R) * 3;
+        g.clearRect(c.x, c.y, C, C);
+        g.fillRect(c.x + Math.round((c.x - mx) / (dm + 1) * k) * C, c.y + Math.round((c.y - my) / (dm + 1) * k) * C, C - 1, C - 1);
+      }
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    document.fonts.ready.then(() => {
+      build(); kick();
+      new IntersectionObserver(es => { if (es[0].isIntersecting && !seen) { seen = true; t0 = performance.now(); kick(); } }, { threshold: .4 }).observe(cv);
+      addEventListener('resize', () => { build(); kick(); });
+    });
+    cv.addEventListener('pointermove', e => { mx = e.offsetX; my = e.offsetY; kick(); });
+    cv.addEventListener('pointerleave', () => { mx = null; kick(); });
+  });
 
   // arrows at the end of a link nudge toward where it goes
   document.querySelectorAll('a, button').forEach(a => {
