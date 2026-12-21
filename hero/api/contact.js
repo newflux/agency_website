@@ -1,7 +1,7 @@
 // POST /api/contact: the contact form, sent to the studio's inbox through Resend.
 // A Vercel serverless function (Node 18+). Set in the host's environment settings, never in code:
 //   RESEND_API_KEY   the Resend key
-//   CONTACT_TO       the inbox that receives enquiries
+//   CONTACT_TO       the inbox that receives enquiries (several allowed, comma-separated)
 //   CONTACT_FROM     a sender on a domain verified in Resend, e.g. "Studio <hello@yourdomain.com>"
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KINDS = ['Project', 'Idea session (1:1)', 'Idea session (group)'];
@@ -25,7 +25,8 @@ module.exports = async (req, res) => {
     body: JSON.stringify({
       // the sender must be our own verified address; the visitor's name rides on it, and Reply goes to them
       from: `"${name.replace(/["\\<>\r\n]/g, '')} via Mohini" <${(CONTACT_FROM.match(/<([^>]+)>/) || [, CONTACT_FROM])[1].trim()}>`,
-      to: [CONTACT_TO], reply_to: email,
+      to: CONTACT_TO.split(',').map(s => s.trim()).filter(Boolean),   // one inbox or several, comma-separated
+      reply_to: email,
       subject: `${kind}: ${name.replace(/[\r\n]/g, ' ')}`,
       html: `<p><b>${esc(kind)}</b> from ${esc(name)} &lt;${esc(email)}&gt;</p>`
         + (services.length ? `<p>Needs: ${services.map(esc).join(', ')}</p>` : '')

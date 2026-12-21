@@ -1,7 +1,7 @@
 // POST /api/contact: the contact form, sent to the studio's inbox through Resend.
 // A Cloudflare Pages Function. Set in Pages > Settings > Variables and secrets, never in code:
 //   RESEND_API_KEY   the Resend key (as a secret)
-//   CONTACT_TO       the inbox that receives enquiries
+//   CONTACT_TO       the inbox that receives enquiries (several allowed, comma-separated)
 //   CONTACT_FROM     a sender on a domain verified in Resend, e.g. "Mohini <hello@srimohini.com>"
 // shortcut: same logic as api/contact.js (Vercel); delete that one once the site is off Vercel.
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,7 +27,8 @@ export async function onRequestPost({ request, env }) {
     body: JSON.stringify({
       // the sender must be our own verified address; the visitor's name rides on it, and Reply goes to them
       from: `"${name.replace(/["\\<>\r\n]/g, '')} via Mohini" <${(CONTACT_FROM.match(/<([^>]+)>/) || [, CONTACT_FROM])[1].trim()}>`,
-      to: [CONTACT_TO], reply_to: email,
+      to: CONTACT_TO.split(',').map(s => s.trim()).filter(Boolean),   // one inbox or several, comma-separated
+      reply_to: email,
       subject: `${kind}: ${name.replace(/[\r\n]/g, ' ')}`,
       html: `<p><b>${esc(kind)}</b> from ${esc(name)} &lt;${esc(email)}&gt;</p>`
         + (services.length ? `<p>Needs: ${services.map(esc).join(', ')}</p>` : '')
