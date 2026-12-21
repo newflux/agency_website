@@ -3,7 +3,6 @@
 //   RESEND_API_KEY   the Resend key (as a secret)
 //   CONTACT_TO       the inbox that receives enquiries (several allowed, comma-separated)
 //   CONTACT_FROM     a sender on a domain verified in Resend, e.g. "Mohini <hello@srimohini.com>"
-// shortcut: same logic as api/contact.js (Vercel); delete that one once the site is off Vercel.
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KINDS = ['Project', 'Idea session (1:1)', 'Idea session (group)'];
 const json = (body, status = 200) => Response.json(body, { status });
