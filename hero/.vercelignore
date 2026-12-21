@@ -1,5 +1,4 @@
 fallback
 tools
 .env*
-functions
 _headers

@@ -4,6 +4,7 @@
 !/.gitignore
 !/README.md
 !/hero/
+!/functions/
 /hero/fallback/
 /hero/tools/
 /hero/.vercel/
