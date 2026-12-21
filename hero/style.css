@@ -1,0 +1,406 @@
+:root {
+  /* palette: lava red, lemon lime, fresh green, black bean */
+  --red: #e42217;
+  --lime: #a9ed3d;
+  --green: #34cd3f;
+  --bean: #081910;
+  --bean-2: #0f2a1c;
+  --cream: #fff4e8;
+  /* one family, two cuts */
+  --serif: "Instrument Serif", Georgia, serif;
+  --hand: "Reenie Beanie", "Segoe Print", cursive;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { overflow-x: clip; background: var(--bean); color: var(--cream); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.label { font: 600 12px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h2 { font: 400 clamp(48px, 8vw, 132px)/.95 var(--serif); letter-spacing: -.02em; }
+h2 em, h3 em { font-family: var(--serif); font-style: italic; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow i { width: 6px; height: 6px; background: var(--lime); }
+.sub { font: 400 18px/1.45 var(--sans); max-width: 380px; opacity: .85; margin-top: 10px; }
+
+/* chrome */
+.top { position: fixed; inset: 0 0 auto; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px 48px; pointer-events: none; }
+.top > * { pointer-events: auto; }
+.mark svg { display: block; width: 30px; fill: none; stroke: var(--cream); stroke-width: 1.5; }
+.mark__word { display: block; font: 400 32px/1 var(--serif); letter-spacing: -.02em; color: var(--cream); transition: color .3s; }
+.mark.on-light .mark__word { color: var(--bean); }
+.mark svg rect:not(:first-child) { fill: var(--cream); stroke: none; }
+.top__right { justify-self: end; display: flex; gap: 10px; align-items: center; }
+.pill { font: 600 14px var(--sans); padding: 12px 20px; border-radius: 99px; background: var(--cream); color: var(--bean); transition: background .25s; }
+.pill:hover { background: var(--lime); }
+.menu { width: 44px; height: 44px; border: 1px solid var(--cream); border-radius: 50%; display: grid; place-content: center; gap: 5px; }
+/* each header piece is inked for the ground behind it (page.js) */
+.top > * , .top__right > * { transition: color .3s, background .3s, border-color .3s; }
+.top .on-light { color: var(--bean); }
+.mark.on-light svg { stroke: var(--bean); }
+.mark.on-light svg rect:not(:first-child) { fill: var(--bean); }
+.menu.on-light { border-color: var(--bean); }
+.pill.on-light { background: var(--bean); color: var(--cream); }
+.menu i { display: block; width: 16px; height: 1px; background: currentColor; }
+
+/* 1. the stage: live light field, network and headline, sticky behind the hero and services */
+.story { position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100svh; overflow: hidden;
+  background: radial-gradient(80% 60% at 50% 0%, var(--red), #5c0606 55%, var(--bean)); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#type, #vine { pointer-events: none; }
+#vine { z-index: 3; }
+#net { cursor: grab; }
+.card { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; background: var(--lime); color: var(--bean); padding: 8px 10px; line-height: 1.5; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+.card b { font-weight: 700; }
+
+.ch { position: relative; z-index: 2; height: 100vh; height: 100svh; pointer-events: none; }
+.ch--vine { height: 60vh; }
+.side { position: absolute; top: 31vh; }
+.side--l { left: 48px; }
+.side--r { right: 48px; text-align: right; }
+.side .dim { opacity: .7; margin-top: 6px; line-height: 1.6; }
+.hint { position: absolute; top: calc(31vh + 72px); right: 48px; opacity: .6; }
+
+/* the sculpture row: cropped by the bottom edge, rising in on load, leaning away from the cursor */
+.crowd { position: absolute; inset: 0; z-index: 2; pointer-events: none; --mx: 0; --sy: 0; }
+.crowd img { position: absolute; left: var(--x); bottom: var(--b); height: var(--h); width: auto; max-width: none;
+  transform: translate3d(calc(var(--mx) * var(--z) * 1px), calc(var(--sy) * var(--z) * -1px), 0);
+  animation: rise 1.6s var(--d) cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { translate: 0 40%; opacity: 0; } }
+
+/* 2. info: a cream dome rising over the vine; one centred statement with room around it */
+.info { position: relative; z-index: 3; min-height: 100vh; background: var(--cream); color: var(--red); border-radius: 50% 50% 0 0 / 22vh 22vh 0 0;
+  display: grid; place-content: center; justify-items: center; gap: 44px; padding: 20vh 24px; text-align: center; }
+.info__eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+.info__eyebrow i { width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+.info__quote { font: 400 clamp(30px, 3.4vw, 54px)/1.18 var(--serif); letter-spacing: -.01em; max-width: 19em; }
+.info__quote em { display: block; color: var(--bean); }
+.info__tag { position: absolute; left: 48px; bottom: 40px; display: flex; align-items: center; gap: 8px; }
+.info__tag i { width: 4px; height: 4px; border-radius: 50%; background: var(--red); }
+
+/* 2b. the instruction: pinned; --e (0→1) raises the dome, --t (0→1) draws the lines and the ring, how.js sets both */
+.how { position: relative; z-index: 3; height: 220vh; background: var(--cream); --e: 0; --t: 0; }
+.how__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* the dome is already showing when the section arrives, so the cream is never an empty screen */
+.how__dome, .how__halo { position: absolute; left: 50%; top: 0; width: 230vw; aspect-ratio: 1; border-radius: 50%;
+  translate: -50% calc(58vh - var(--e) * 34vh); }
+.how__dome { background: var(--bean); }
+/* a thin red line riding just above the dome, like a horizon drawn twice */
+.how__halo { width: calc(230vw + 7vh); margin-top: -3.5vh; border: 1px solid var(--red); }
+.how__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.how__lines line { stroke: rgba(255, 244, 232, .22); stroke-width: 1; }
+.how__mark { position: absolute; left: 50%; top: calc(58vh - var(--e) * 34vh); width: 38px; translate: -50% -50%;
+  fill: var(--bean); stroke: var(--cream); stroke-width: 1.5; }
+.how__mark rect:not(:first-child) { fill: var(--cream); stroke: none; }
+.how__copy { position: absolute; left: 8vw; top: 46vh; width: min(36vw, 520px); opacity: var(--t); translate: 0 calc((1 - var(--t)) * 24px); }
+.how__eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--lime); margin-bottom: 22px; }
+.how__eyebrow i { width: 6px; height: 6px; background: var(--lime); }
+.how__copy h2 { font-size: clamp(44px, 5.2vw, 88px); color: var(--cream); }
+.how__copy h2 em { color: var(--lime); }
+.how__copy > p:not(.label) { font: 400 18px/1.45 var(--sans); max-width: 400px; margin-top: 18px; color: var(--cream); opacity: .85; }
+.how__step { color: var(--lime); margin-bottom: 1.2vh; }
+.how__figs { display: grid; justify-items: center; }
+.how__fig { grid-area: 1 / 1; opacity: 0; translate: 0 -14px; transition: opacity .2s, translate .2s; }
+.how__fig.on { transition: opacity .5s .22s, translate .5s .22s; } /* the old figure is gone before the new one rises */
+.how__fig.on { opacity: 1; translate: 0 0; }
+.how__fig .how__name { max-width: 34vh; margin: 1vh auto 0; line-height: 1.15; }
+.how__ring { position: absolute; left: 70vw; top: 58vh; width: 56vh; aspect-ratio: 1; translate: -50% -50%;
+  opacity: var(--t); scale: calc(.86 + var(--t) * .14); }
+/* the band: a disc of sculpture fragments, cut to a ring by a radial mask; the heads are cropped but still read */
+.how__band { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--cream);
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 52.4%); mask: radial-gradient(circle, transparent 52%, #000 52.4%); }
+.how__band img { position: absolute; left: 50%; top: 50%; height: 24vh; width: auto; max-width: none;
+  transform: rotate(var(--a)) translateY(-23vh) translate(-50%, -50%); transform-origin: 0 0; }
+.how__core { position: absolute; inset: 27%; border-radius: 50%; border: 1px dashed rgba(255, 244, 232, .35);
+  display: grid; place-content: center; text-align: center; color: var(--cream); gap: 4px; }
+/* the figures, huge, centred over the ring: the number is the loudest thing on the screen */
+.how__big { position: absolute; left: 70vw; top: 58vh; translate: -50% -50%; z-index: 2; text-align: center; color: var(--cream); opacity: var(--t); pointer-events: none; }
+.how__num { font: 400 clamp(110px, 27vh, 320px)/.82 var(--serif); letter-spacing: -.045em; text-shadow: 0 10px 50px rgba(8,25,16,.75); }
+.how__name { font: italic 400 clamp(22px, 3.6vh, 36px) var(--serif); color: var(--lime); text-shadow: 0 2px 16px rgba(8,25,16,.9); }
+@media (max-width: 760px) {
+  .how__copy { left: 24px; right: 24px; width: auto; top: 28vh; }
+  .how__ring { left: 50vw; top: 74vh; width: 40vh; }
+  .how__big { left: 50vw; top: 74vh; }
+  .how__num { font-size: 16vh; }
+}
+
+/* 2c. the puzzle: pinned while it solves and shatters */
+.cube { position: relative; z-index: 3; height: 400vh; background: var(--bean); }
+.cube__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#cube3d, #glass { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#cube3d { touch-action: pan-y; } /* the page scrolls on touch, except a touch that starts on the cube (cube.js) */
+#glass { pointer-events: none; }
+/* a dark floor under the crowd, so the counter and hint read */
+.cube__stage::after { content: ''; position: absolute; inset: auto 0 0; height: 34vh; pointer-events: none; background: linear-gradient(transparent, rgba(8,25,16,.92)); }
+.cube__ui { z-index: 1; }
+/* the pale vines at the edges: let pointer drags through to the cube, and fade as the glass breaks */
+.cube__vine { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: calc(.85 - var(--k, 0) * 2.5); }
+.cube__ui { position: absolute; inset: auto 48px 44px 48px; opacity: calc(1 - var(--k, 0) * 3); display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; pointer-events: none; }
+.cube__line { font: 400 clamp(22px, 2.2vw, 34px)/1.15 var(--serif); color: var(--cream); }
+.cube__line em { color: var(--lime); }
+.cube__count { display: flex; align-items: baseline; gap: 14px; }
+.cube__num { font: 400 clamp(64px, 10vw, 150px)/.8 var(--serif); letter-spacing: -.03em; color: var(--cream); }
+.cube__state { font: italic 400 clamp(20px, 2vw, 30px) var(--serif); color: var(--lime); }
+.cube__hint { justify-self: end; text-align: right; max-width: 300px; font: 400 16px/1.45 var(--sans); color: var(--cream); opacity: .8; }
+.cube__hint em { font-family: var(--serif); font-size: 1.2em; color: var(--lime); }
+.cube .when-solved, .cube.is-solved .when-open { display: none; }
+.cube.is-solved .when-solved { display: inline; }
+@media (max-width: 760px) {
+  .cube__ui { inset: auto 16px 24px; grid-template-columns: 1fr; }
+  .cube__hint { justify-self: start; text-align: left; }
+}
+
+/* reels: the frame opens from a window to full screen as you scroll (--r, from page.js) */
+.reel { position: relative; z-index: 3; height: 240vh; background: var(--bean); --r: 0; }
+.reel__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.reel__frame { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--r)) * 26%) calc((1 - var(--r)) * 30%) round calc((1 - var(--r)) * 28px)); }
+.reel__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }   /* reels are 2.4:1, so a desktop window crops almost nothing */
+.reel__frame { background: #000; }
+.reel--open { height: 100vh; height: 100svh; --r: 1 !important; } /* no pin, no opening: it just scrolls into view */
+/* the reel's top edge, already showing along the bottom of the Who-we-are screen; when the pin lets go, the stage's
+   bottom meets the reel, so the strip runs straight on into it */
+.how__peek { position: absolute; left: 0; right: 0; bottom: 0; height: 13vh; z-index: 3; background: #000; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; color: var(--cream); opacity: var(--t); }
+.how__peek .label { color: var(--lime); }
+/* one picture across the seam: the strip shows the top 13vh of a frame 13vh taller than the screen, and the reel
+   below shows the rest of that same frame, so when the pin lets go the two meet as one film (kept in time in site.js) */
+.how__peek { overflow: hidden; }
+.how__peek video, .reel--open .reel__media { height: calc(100vh + 13vh); height: calc(100svh + 13vh); object-fit: cover; }
+.how__peek video { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; }
+.reel--open .reel__media { top: -13vh; bottom: auto; }
+.how__peek { isolation: isolate; }
+.how__peek span:last-child { font-size: 13px; opacity: .7; }
+/* the statement sits under the cube's last screens (the glass shatters onto it) and is open from the start */
+.reel--behind { z-index: 2; margin-top: -160vh; height: 306vh; --r: 1 !important; }
+.cube.is-glass { background: transparent; }
+.cube.is-glass .cube__stage::after { opacity: 0; }
+.reel__ui { position: absolute; left: 48px; right: 48px; bottom: 44px; z-index: 1; opacity: clamp(0, calc(var(--r) * 3 - 2), 1); }
+.reel__ui .label { color: var(--lime); }
+.reel__title { font: 400 clamp(44px, 7vw, 120px)/.95 var(--serif); letter-spacing: -.02em; margin-top: 12px; }
+.reel__title em { color: var(--lime); }
+.statement { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 0 8vw; text-align: center; color: var(--cream); background: var(--bean); }
+.statement .label { color: var(--lime); }
+.statement__line { font: 400 clamp(44px, 7vw, 120px)/.95 var(--serif); letter-spacing: -.02em; max-width: 15ch; text-wrap: balance; }
+.statement__line em { color: var(--lime); }
+.statement__sub { font-size: 18px; line-height: 1.5; opacity: .75; max-width: 440px; }
+
+/* 3. work: Darpana Sundari in her niche, a mosaic of projects on cream */
+.work { position: relative; z-index: 3; background: var(--cream); color: var(--bean); height: 240vh; } /* she holds ~.4 screen, then the first card rises over her */
+.work__inner { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+.work__head { position: absolute; left: 48px; top: 120px; z-index: 2; }
+.work__head h2 { font-size: clamp(40px, 4.6vw, 80px); margin-top: 12px; }
+.work .label, .work .label span, .work__head h2 em { color: var(--red); }
+.work__credit { position: absolute; right: 48px; bottom: 20px; font-size: 11px; opacity: .5; }
+.work__credit a { border-bottom: 1px solid; }
+/* the figure: her carved niche, arched at the top, with room to breathe above it */
+.mosaic { position: absolute; left: 50%; top: 16%; bottom: 0; aspect-ratio: 1130 / 1310; translate: -50% 0;
+  transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0; overflow: hidden; }
+/* a panel: its piece of her, from one graded image (temple-lamp gold on black), placed so the pieces line up into
+   the whole figure. Gutters are cut with clip-path. */
+.tile { position: absolute; display: block; padding: 0; border: 0; overflow: hidden; cursor: pointer; isolation: isolate;
+  left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  background: #080504; clip-path: inset(3px); transition: opacity .4s, clip-path .4s; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .6s; }
+/* every panel shows its piece of her, placed so the pieces line up into the whole figure; each in its own grade */
+.tile .tile__self { inset: auto; max-width: none; object-fit: fill; width: calc(10000% / var(--w)); height: calc(10000% / var(--h));
+  left: calc(-100% * var(--x) / var(--w)); top: calc(-100% * var(--y) / var(--h)); }
+.tile--self { pointer-events: none; }
+.tile--veil .tile__self { filter: blur(9px); }
+.tile__tag { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; font: 400 26px/1 var(--hand); color: var(--red); white-space: nowrap; transform: rotate(-6deg); }
+/* one lit, the rest step back */
+.mosaic:not(.is-in) .tile { clip-path: inset(50%); opacity: 0; }
+.mosaic.is-in:not(.is-done) .tile { transition: clip-path .8s cubic-bezier(.2,.8,.2,1), opacity .8s; transition-delay: calc(var(--k) * 90ms); }
+/* the lit panel: a lamp brought close, warm light swelling over her piece */
+.tile::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(255,196,110,.42), rgba(228,34,23,.12) 55%, transparent 80%); mix-blend-mode: screen; opacity: 0; transition: opacity .7s; }
+.tile.on::after { opacity: 1; }
+.tile.on .tile__self { filter: brightness(1.25); }
+.tile.on { clip-path: inset(0); }
+/* the name tag on every project panel */
+.tile__label { position: absolute; left: 10px; bottom: 10px; z-index: 3; padding: 5px 9px; border-radius: 99px; background: rgba(255,244,232,.92); color: var(--bean); font: 600 11px var(--sans); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; transition: background .3s, color .3s; }
+.tile.on .tile__label { background: var(--red); color: var(--cream); }
+.tile:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+/* the handwritten note and its arrow, placed by mosaic.js */
+/* the preview, right: the hovered project's main screen, whole; empty cream until something is hovered */
+.work__now { margin-top: 14px; min-height: 1.2em; }
+.preview { position: absolute; z-index: 2; opacity: 0; translate: 16px 0; pointer-events: none; transition: opacity .45s, translate .45s; top: 22%; right: 48px; width: min(440px, calc((100vw - 72.5svh) / 2 - 110px)); }
+.preview.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+.preview__meta { margin-bottom: 12px; }
+.preview__screen { position: relative; aspect-ratio: 16 / 10; }
+.preview__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; opacity: 0; translate: 0 10px; transition: opacity .6s, translate .6s; filter: drop-shadow(0 18px 30px rgba(60,40,20,.25)); }
+.preview__screen img.on { opacity: 1; translate: 0 0; }
+.preview .note { min-height: 3.2em; }
+.plate__links { display: flex; gap: 10px; margin-top: 14px; }
+.plate__links > * { font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--bean); color: var(--bean); }
+.plate__links > *:hover { background: var(--bean); color: var(--cream); }
+.note { margin-top: 14px; font: 400 26px/1.05 var(--hand); color: var(--red); }
+.note b { display: block; font-weight: 400; font-size: 1.4em; }
+/* a label that follows the cursor over a project panel */
+.work__cursor { position: fixed; left: 0; top: 0; z-index: 6; pointer-events: none; padding: 9px 14px; border-radius: 99px; background: var(--bean); color: var(--cream); font: 600 12px var(--sans); letter-spacing: .05em; text-transform: uppercase; opacity: 0; scale: .6; transition: opacity .2s, scale .2s; }
+.work__cursor.on { opacity: 1; scale: 1; }
+
+/* ---------- the walk: a rendered camera move around Uma in clips (walk.js); each pose holds over a stretch of scroll; the last screen is the first card rising over her ---------- */
+.walk { position: relative; z-index: 3; height: 1100vh; background: #070504; color: var(--cream); }
+.walk__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.walk__clips { position: absolute; inset: 0; }   /* held dead still: any zoom or parallax on her reads as fidgeting */
+/* her focus sits 67% across the frame; on narrow screens crop around her, not the frame's centre */
+.walk__clips video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 67% 50%; opacity: 0; }
+.walk__clips video { transition: opacity 0s .3s; }   /* the old clip leaves only once the new one has faded in over it */
+.walk__clips video.on { opacity: 1; z-index: 1; transition: opacity .3s; }
+#dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.walk__stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,5,4,.85), rgba(7,5,4,.35) 34%, transparent 52%); }
+.walk .label { color: rgba(255,244,232,.55); }
+.walk__intro, .walk__outro, .stop { position: absolute; left: 7vw; top: 50%; z-index: 2; translate: 0 -50%; }
+.walk__intro, .walk__outro { pointer-events: none; }
+.walk__intro h2, .walk__outro h2 { font-size: clamp(44px, 5vw, 84px); margin-top: 16px; }
+.walk__intro h2 em, .walk__outro h2 em { color: rgba(255,244,232,.6); }
+.walk__intro, .walk__outro, .stop { opacity: 0; translate: 0 calc(-50% + 18px); transition: opacity .35s, translate .35s; }
+.walk__intro.on, .walk__outro.on, .stop.on { opacity: 1; translate: 0 -50%; transition: opacity .8s .15s, translate .8s .15s; }
+.stop { width: min(380px, 32vw); pointer-events: none; }
+.stop.on { pointer-events: auto; }
+.stop h3 { font: 400 clamp(34px, 3vw, 52px)/1 var(--serif); margin: 12px 0 10px; }
+.stop p { font: 400 15px/1.55 var(--sans); color: rgba(255,244,232,.72); max-width: 32ch; }
+.stop img, .stop video { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border-radius: 6px; margin-top: 22px; opacity: .92; }
+.stop .stop__links { display: flex; gap: 20px; margin-top: 18px; }
+.stop__links a, .stop__links button { color: var(--cream); font: 500 13px var(--sans); background: none; border: 0; border-bottom: 1px solid var(--red); padding: 0 0 2px; cursor: pointer; text-decoration: none; }
+.walk__outro p:not(.label) { font: 400 17px/1.55 var(--sans); color: rgba(255,244,232,.72); max-width: 36ch; margin-top: 18px; }
+.walk__credit { position: absolute; left: 7vw; bottom: 22px; z-index: 2; font-size: 11px; color: rgba(255,244,232,.35); }
+@media (max-width: 760px) {
+  .walk__intro, .walk__outro, .stop { top: auto; bottom: 9vh; left: 24px; right: 24px; width: auto; }
+  .walk__intro, .walk__outro, .stop, .walk__intro.on, .walk__outro.on, .stop.on { translate: none; }
+  .stop img, .stop video { display: none; }
+  .walk__stage::after { background: linear-gradient(0deg, rgba(7,5,4,.9), transparent 55%); }
+}
+
+/* 3b. more work: a band of square tiles turned 45deg, sliding along its own axis (--i, more.js) so tile i sits at the
+   centre; images are turned back upright inside. The band's left-middle is pinned to the stage centre. */
+.more { position: relative; z-index: 4; height: 520vh; margin-top: -100vh; background: #070504; color: var(--cream);
+  --t: min(40vh, 30vw); --g: 16px; box-shadow: 0 -60px 120px 40px #070504; }   /* softens the edge where it rises over the walk */
+.more__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.more__band { position: absolute; left: 50%; top: 50%; margin-top: calc(var(--t) / -2); display: flex; gap: var(--g); list-style: none;
+  transform-origin: 0 50%; rotate: -45deg; transform: translateX(calc(-1 * (var(--i, 0) * (var(--t) + var(--g)) + var(--t) / 2))); }
+.more__tile { position: relative; flex: none; width: var(--t); height: var(--t); overflow: hidden; cursor: pointer; background: #120d0b;
+  outline: 1px solid rgba(255,244,232,.1); filter: grayscale(1) brightness(.2); transition: filter .6s, scale .6s, box-shadow .6s; }
+.more__tile.on { filter: none; scale: 1.06; box-shadow: 0 0 90px rgba(228,34,23,.28); z-index: 1; }
+.more__tile img { position: absolute; left: -21%; top: -21%; width: 142%; height: 142%; max-width: none; object-fit: cover; rotate: 45deg; }
+.more__alt { animation: more-swap 8s ease-in-out infinite; }   /* the AI tile shows both of its pictures in turn */
+@keyframes more-swap { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.more .label { color: rgba(255,244,232,.55); }
+.more__eyebrow { position: absolute; left: 7vw; top: 15vh; z-index: 2; }
+.more__text { position: absolute; left: 7vw; top: calc(15vh + 34px); width: min(440px, 34vw); opacity: 0; translate: 0 18px; transition: opacity .35s, translate .35s; }
+.more__text:not(.on) { pointer-events: none; }   /* only the shown one takes clicks */
+.more__text.on { opacity: 1; translate: 0 0; transition: opacity .7s .1s, translate .7s .1s; }
+.more__text h3 { font: 400 clamp(44px, 4.4vw, 76px)/1 var(--serif); margin: 14px 0 14px; }
+.more__text h3 em { color: rgba(255,244,232,.6); }
+.more__text p:not(.label) { font: 400 17px/1.55 var(--sans); color: rgba(255,244,232,.75); max-width: 34ch; }
+@media (max-width: 760px) {
+  .more { --t: 52vw; --g: 10px; }
+  .more__eyebrow { top: 12vh; left: 24px; }
+  .more__text { top: auto; bottom: 8vh; left: 24px; right: 24px; width: auto; }
+  .more__band { top: 42%; }
+}
+
+/* 3b. the showcase: full-screen project cards that stack as you scroll (sticky); --in (0..1, show.js) is how far a card
+   has arrived, --out how far the next one has covered it */
+.show { position: relative; z-index: 3; margin-top: -100vh; margin-top: -100svh; }
+.show__card { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; display: grid; grid-template-columns: minmax(320px, 34%) 1fr;
+  align-items: center; gap: 5vw; padding: 96px 6vw 56px; background: var(--bg); color: var(--cream); overflow: hidden;
+  border-radius: 28px 28px 0 0; box-shadow: 0 -30px 60px rgba(0,0,0,.5); --in: 1; --out: 0;
+  scale: calc(1 - var(--out) * .06); filter: brightness(calc(1 - var(--out) * .5)); transform-origin: 50% 0; }
+.show__text { opacity: var(--in); translate: 0 calc((1 - var(--in)) * 40px); }
+.show__text .label { color: var(--lime); }
+.show__text h3 { font: 400 clamp(64px, 8.6vw, 156px)/.86 var(--serif); letter-spacing: -.035em; margin: 18px 0 22px; }
+.show__text h3 em { color: var(--lime); }
+.show__text h3.show__long { font-size: clamp(50px, 5.4vw, 104px); } /* a long name, kept off the device */
+.show__line { font-size: 18px; line-height: 1.45; max-width: 420px; opacity: .82; }
+.show__fact { margin-top: 34px; font-size: 14px; max-width: 300px; opacity: .85; }
+.show__fact b { display: block; font: 400 clamp(56px, 6vw, 100px)/1 var(--serif); color: var(--lime); margin-bottom: 4px; }
+.show__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.show__links > * { font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 11px 16px; border-radius: 99px; border: 1px solid rgba(255,244,232,.5); color: var(--cream); transition: background .25s, color .25s; }
+.show__links > *:hover { background: var(--cream); color: var(--bean); }
+/* devices: a laptop and a floating second screen, or three phones; they tilt up into place as the card arrives */
+.show__device { position: relative; perspective: 1800px; }
+.laptop { max-width: 920px; margin-left: auto; transform: rotateX(calc((1 - var(--in)) * 18deg)) translateY(calc((1 - var(--in)) * 60px)); transform-origin: 50% 100%; }
+.laptop__screen { background: #0c0c0c; border: 1px solid #2c2c2c; border-radius: 18px 18px 0 0; padding: 2.2% 2.2% 2.8%; box-shadow: 0 50px 90px rgba(0,0,0,.55); }
+.laptop__screen img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 4px; }
+.laptop__base { position: relative; height: 16px; margin: 0 -6%; background: linear-gradient(#d6d9dd, #8e9297); border-radius: 0 0 16px 16px; }
+.laptop__base::after { content: ''; position: absolute; left: 42%; right: 42%; top: 0; height: 6px; background: #a3a7ac; border-radius: 0 0 8px 8px; }
+.show__float { position: absolute; left: -4%; bottom: 4%; width: 36%; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 70px rgba(0,0,0,.6);
+  opacity: var(--in); translate: 0 calc((1 - var(--in)) * 120px); }
+.phones { display: flex; justify-content: center; align-items: center; gap: 2.4vw; }
+.phone { width: min(24%, 240px); padding: 9px; border-radius: 36px; background: #0d0d0d; border: 1px solid #333; box-shadow: 0 40px 80px rgba(0,0,0,.55);
+  translate: 0 calc((1 - var(--in)) * 90px); }
+.phone:nth-child(2) { margin-top: -8%; translate: 0 calc((1 - var(--in)) * 140px); }
+.phone img { display: block; width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 28px; }
+
+/* 4. now */
+.now { position: relative; z-index: 3; background: var(--lime); color: var(--red); padding: 16vh 48px; display: grid; gap: 28px; }
+#counter { width: 100%; height: 38vh; display: block; }
+.now__lead { font: 400 clamp(32px, 4vw, 60px)/1.05 var(--serif); max-width: 900px; }
+.now__list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-top: 1px solid var(--red); padding-top: 20px; font: 600 16px var(--sans); color: var(--bean); }
+.now__list span { display: block; color: var(--red); font: 400 34px var(--serif); margin-bottom: 6px; }
+
+/* 5. lab */
+.lab { position: relative; z-index: 3; background: var(--bean); padding: 14vh 48px; }
+.lab__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
+.lab img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; filter: grayscale(.6) contrast(1.1); transition: filter .4s; }
+.lab figure:hover img { filter: none; }
+.lab figcaption { margin-top: 12px; font: 400 15px var(--sans); opacity: .8; }
+.lab figcaption b { display: block; font: 400 26px var(--serif); }
+
+/* 6. contact */
+.contact { position: relative; z-index: 3; min-height: 100vh; background: var(--red); display: grid; place-content: center; justify-items: center; gap: 28px; text-align: center; padding: 48px; }
+.contact h2 em { color: var(--lime); }
+.pill--big { font-size: 22px; padding: 20px 34px; }
+
+.grain { position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media (max-width: 760px) {
+  .top { padding: 14px 16px; }
+  .top > .label, .top .pill, .hint { display: none; }
+  .side { top: auto; bottom: 46vh; }
+  .side--l { left: 16px; } .side--r { right: 16px; }
+  .crowd img { height: calc(var(--h) * .6); bottom: calc(var(--b) * .6); }
+  .info__tag { left: 16px; }
+  .work, .now, .lab { padding-left: 16px; padding-right: 16px; }
+  /* the mosaic: the note sits above her, centred */
+  .work__head { left: 16px; top: 90px; }
+  .work__credit { display: none; }
+  .mosaic { top: auto; height: 64%; }
+  .preview, .work__cursor { display: none; }
+  .show__card { grid-template-columns: 1fr; align-content: center; gap: 28px; padding: 84px 20px 32px; }
+  .show__text h3 { font-size: 56px; }
+  .show__line { font-size: 15px; }
+  .show__fact { margin-top: 16px; }
+  .show__fact b { font-size: 48px; }
+  .show__float { display: none; }
+  .now__list, .lab__grid { grid-template-columns: 1fr; }
+}
+/* phones: the hero keeps its headline clear; the law and drag hint are for wide screens; the statue credit clears the Aa corner */
+@media (max-width: 760px) {
+  .side--r { display: none; }
+  .side--l { bottom: 30vh; }
+  .walk__credit { left: 56px; right: 16px; bottom: 18px; }
+}
+
+/* phones: the ring and its figure sit clear of the film strip; the reel keeps its own wide frame (no crop);
+   each walk stop shows its project */
+@media (max-width: 760px) {
+  .how__ring { top: 71vh; width: 30vh; }
+  .how__big { top: 71vh; }
+  .how__num { font-size: 11vh; }
+  .how__name { font-size: 2.6vh; }
+  .how__peek { height: 9vh; padding: 0 24px; }
+  .how__peek video { height: 100%; }
+  .reel--open { height: auto; }
+  .reel--open .reel__stage { position: relative; height: auto; overflow: visible; }
+  .reel--open .reel__frame { position: relative; display: flex; flex-direction: column; padding: 12vh 0 10vh; }
+  .reel--open .reel__media { position: relative; top: 0; height: auto; aspect-ratio: 12 / 5; order: 2; }
+  .reel--open .reel__ui { position: relative; left: auto; right: auto; bottom: auto; order: 1; padding: 0 24px 28px; }
+  .stop img, .stop video { display: block; margin-top: 14px; max-height: 24vh; aspect-ratio: 16 / 10; }
+}

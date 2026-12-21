@@ -1,0 +1,5 @@
+# Cloudflare Pages: let browsers keep the heavy, rarely-changing files for a week
+/vendor/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800

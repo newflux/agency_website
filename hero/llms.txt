@@ -1,0 +1,35 @@
+# Mohini
+
+> A design and engineering studio in Bengaluru: websites, apps, SEO and AEO, ads, video, branding, PCB design and AI, under one roof.
+
+Contact: hello@srimohini.com
+
+## Services
+- [Websites](https://srimohini.com/services/web-design/): Company sites, product sites and web platforms, designed and coded in-house in Bengaluru: fast, findable and built to keep themselves up to date.
+- [Apps & software](https://srimohini.com/services/app-development/): Android and iOS apps in React Native, and desktop software in C++ and Electron, with payments, bookings and real-time data behind them.
+- [SEO, AEO & GEO](https://srimohini.com/services/seo/): Technical SEO, site structure and content built for AI answer engines (AEO / GEO), so you are found on Google and quoted by ChatGPT, Perplexity and AI Overviews.
+- [Ads](https://srimohini.com/services/ads/): Google Ads and Meta Ads tied to landing pages built to convert, with tracking set up properly and plain-word reporting.
+- [Social & video](https://srimohini.com/services/social-media-video/): Short-form video planning, direction and editing. Two accounts we run reached 245K views in 60 days.
+- [Branding](https://srimohini.com/services/branding/): Names, logos, type, colour and brand systems, made to work on a product, a website and an exhibition stand alike.
+- [PCB design & industrial](https://srimohini.com/services/pcb-design/): Custom PCB design from schematic to production files, industrial automation, firmware and R&D, from a team that also builds the software.
+- [AI development](https://srimohini.com/services/ai-development/): Language models for hard, narrow problems, autonomous robotics, and machine learning on live signals, built into real products.
+- [Idea sessions](https://srimohini.com/services/idea-sessions/): Counselling on any idea, one-on-one or as a group: what it needs, what it could cost and what to do first.
+
+## Work
+- [Envisys](https://srimohini.com/work/envisys/): Envisys builds environmental test chambers in Bengaluru for aerospace, automotive and defence. We designed and built their site: the full chamber range, testing services, rentals and after-sales.
+- [Madhwa Hrudayavaasa](https://srimohini.com/work/madhwa-hrudayavaasa/): A home on the web for a podcast channel with around 15k followers. Custom ASCII-art algorithms give it its look, and a Google API pipeline puts each new episode live the moment it is uploaded.
+- [Matha App](https://srimohini.com/work/matha-app/): The official Android app of Sriman Madhava Teertha Matha. We built the whole React Native front end: payments, bookings, receipts and real-time analytics.
+- [Aura.exe](https://srimohini.com/work/aura/): Cogniwire's EEG application, on Windows, iOS and Android. We designed and built it: brain signals, read live and turned into clear reports.
+- [Cogniwire](https://srimohini.com/work/cogniwire/): A neurotech company in Bengaluru. We made its brand and its website, cogniwire.tech.
+
+## Lab
+- [Rehave](https://srimohini.com/lab/rehave/): Rehave is Cogniwire's EEG headset. We did its 3D design: the form, the fit, the details down to the gold seal. Shown here in close-up.
+- [AI development](https://srimohini.com/lab/ai/): Two threads run through our AI work: language models trained for hard, narrow problems, like reading ancient scripts, and robots that find their own way.
+
+## Insights
+- [How manufacturers get quoted by AI answers](https://srimohini.com/insights/aeo-for-manufacturers/): Buyers now ask ChatGPT, Perplexity and Google AI Overviews which supplier to call. Here is how an industrial company makes its site the one they quote.
+- [Redesigning your website without losing your Google rankings](https://srimohini.com/insights/redesign-without-losing-rankings/): A new site should not mean starting search from zero. The checklist we follow so a redesign keeps the traffic the old site earned.
+- [Short-form video for B2B: views first, then enquiries](https://srimohini.com/insights/short-form-video-for-b2b/): Reels and shorts are not only for consumer brands. How a B2B company can use short video to be seen, then turn that attention into enquiries.
+
+## Proof
+- Social & video: 245K views in 60 days across two accounts we run.

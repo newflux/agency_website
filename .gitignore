@@ -1,0 +1,16 @@
+# Allow-list: only the website (hero/) and the scripts that generate it are published. Source media, private
+# photos, client footage, mockup originals and older prototypes stay on this machine.
+/*
+!/.gitignore
+!/README.md
+!/hero/
+/hero/fallback/
+/hero/tools/
+/hero/.vercel/
+!/sources/
+/sources/**
+!/sources/**/
+!/sources/**/*.py
+/sources/private/
+__pycache__/
+*.pyc
