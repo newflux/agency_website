@@ -25,7 +25,7 @@ cut('close_crown.png', (150, 420, 1830, 1365), (1920, 1080), R + 'arc.webp', (.5
 cut('hero_profile.png', (900, 120, 1650, 682), (1600, 1200), R + 'bar.webp', quality=82)             # top bar, pins on the head
 cut('close_seal.png', (1250, 420, 2050, 1020), (1600, 1200), R + 'seal.webp', (.35, .5), quality=82)  # a slice of the seal
 cut('hero_profile.png', (300, 450, 1600, 1181), (1920, 1080), R + 'temple.webp', (.45, .35), quality=82)  # band at the temple
-cut('close_crown.png', (300, 420, 1400, 1153), (1080, 720), hero + 'img/work/rehave.jpg', (.55, .45), quality=82)  # band tile + hero node
+cut('hero_profile.png', (100, 320, 1650, 1353), (1080, 720), hero + 'img/work/rehave.jpg', (.5, .45), quality=82)  # band tile + hero node: the band at the temple reads as worn
 # the film's frames (2.4:1), pushed in slowly by reels.py
 cut('close_crown.png', (150, 560, 1830, 1260), (2400, 1000), scratch + 'film-arc.png', (.55, .45))
 cut('hero_profile.png', (450, 560, 1450, 977), (2400, 1000), scratch + 'film-temple.png', (.45, .35))

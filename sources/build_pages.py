@@ -10,6 +10,8 @@ STUDIO = 'Mohini'                        # srimohini.com
 EMAIL = 'hello@srimohini.com'
 WHATSAPP = ''                            # digits with country code, e.g. 91XXXXXXXXXX; the WhatsApp line shows once set
 INSTAGRAM = ''
+LINKEDIN = 'https://www.linkedin.com/in/tushar-satish-8b1bab195/'
+X = ''                                   # the X (Twitter) profile, once there is one
 PRICE_FROM = ''                          # e.g. '₹50,000'; the 'projects usually start from' line shows once set
 SITE = 'https://srimohini.com'   # the live address: canonical links, sitemap and robots use it
 
@@ -216,6 +218,7 @@ FAQ = [
 # Google Tag Manager (GTM-WN5F7R9M), Google's snippet with consent mode set to denied (cookieless visit counts, no
 # cookies stored, so no banner; see the privacy page), except gtm.js starts on the first scroll or tap, or 4 s after
 # load: it is the heaviest script on the page and would otherwise hold up the first paint
+ICONS = '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 GTAG = "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});gtag('js',new Date());(function(){var d=0,go=function(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WN5F7R9M';document.head.appendChild(s)};['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});addEventListener('load',function(){setTimeout(go,4000)})})();</script>"
 
 # ---------- shared parts ----------
@@ -228,6 +231,8 @@ def contact_lines():
     out = [f'<a href="mailto:{EMAIL}">{EMAIL}</a>']
     if WHATSAPP: out.append(f'<a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp ↗</a>')
     if INSTAGRAM: out.append(f'<a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a>')
+    if LINKEDIN: out.append(f'<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>')
+    if X: out.append(f'<a href="{X}" target="_blank" rel="noopener">X ↗</a>')
     return out
 
 def menu(here):
@@ -320,6 +325,7 @@ def page(path, here, title, desc, body, ld=None, theme=None, ask=True, img='/img
 <meta property="og:site_name" content="{STUDIO}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{theme[0] if theme else '#070504'}">
+{ICONS}
 {GTAG}
 {FONTS}
 <link rel="stylesheet" href="/style.css">
@@ -369,7 +375,8 @@ def run(w):
         out.append(f'<div class="{cls} rv">' + ''.join(asset(w['slug'], x, name=w['name']) for x in xs) + '</div>')
     return '<div class="seq">' + ''.join(out) + '</div>'
 
-ORG = {'@type': 'Organization', 'name': STUDIO, 'alternateName': 'Sri Mohini', 'email': EMAIL}
+SAME_AS = [u for u in (LINKEDIN, X, INSTAGRAM) if u]
+ORG = {'@type': 'Organization', 'name': STUDIO, 'alternateName': 'Sri Mohini', 'email': EMAIL, 'logo': SITE + '/icon.png', 'sameAs': SAME_AS}
 
 # ---------- /work/ ----------
 cards = ''.join(f'''<a class="work-card rv" href="/work/{w["slug"]}/">
@@ -602,14 +609,14 @@ page('privacy/', '/privacy/', f'Privacy policy · {STUDIO}',
 HOME_DESC = ('A design and engineering studio in Bengaluru: websites, apps, SEO and AEO, ads, video, branding, '
              'PCB design and AI, under one roof.')
 home_ld = [{'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': STUDIO, 'alternateName': 'Sri Mohini', 'url': SITE + '/', 'email': EMAIL,
-            'image': SITE + '/img/og/default.jpg', 'description': HOME_DESC,
+            'image': SITE + '/img/og/default.jpg', 'logo': SITE + '/icon.png', 'sameAs': SAME_AS, 'description': HOME_DESC,
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Bengaluru', 'addressRegion': 'Karnataka', 'addressCountry': 'IN'},
             'areaServed': ['Bengaluru', 'India', 'Worldwide'],
             'knowsAbout': [x['name'] for x in SERVICES],
             'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Services', 'itemListElement': [
                 {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': x['name'], 'url': f'{SITE}/services/{x["id"]}/'}} for x in SERVICES]}},
            {'@context': 'https://schema.org', '@type': 'WebSite', 'name': STUDIO, 'url': SITE + '/'}]
-home_head = GTAG + '\n' + f'''<meta name="description" content="{html.escape(HOME_DESC)}">
+home_head = ICONS + '\n' + GTAG + '\n' + f'''<meta name="description" content="{html.escape(HOME_DESC)}">
 <link rel="canonical" href="{SITE}/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}/">

@@ -160,9 +160,35 @@
     card.addEventListener('pointerleave', () => v.pause());
   });
 
-  // the strip above the home reel shows the top of the same film: keep the two copies on the same frame
-  const peek = document.querySelector('.how__peek video'), film = document.querySelector('.reel--open .reel__media');
-  if (peek && film) film.addEventListener('timeupdate', () => { if (!peek.paused && Math.abs(peek.currentTime - film.currentTime) > .08) peek.currentTime = film.currentTime; });
+  // the strip above the home reel shows the top of the film itself: each frame of the film is painted into it, so
+  // the two can never drift apart (a second copy of the video, kept in sync by seeking, could stall on another shot).
+  // On desktop the strip is the film's top edge (one continuous picture); on phones it shows the film cover-fitted.
+  const peek = document.querySelector('.how__peek canvas'), film = document.querySelector('.reel--open .reel__media');
+  if (peek && film && !reduce) {
+    const g = peek.getContext('2d'), phone = matchMedia('(max-width: 760px)');
+    let on = false, raf = 0;
+    const draw = () => {
+      raf = on ? requestAnimationFrame(draw) : 0;
+      if (film.readyState < 2 || !film.videoWidth) return;
+      const p = peek.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      const W = Math.round(p.width * dpr), H = Math.round(p.height * dpr);
+      if (peek.width !== W || peek.height !== H) { peek.width = W; peek.height = H; }
+      const bh = phone.matches ? p.height : film.getBoundingClientRect().height;   // the box the picture covers
+      const s = Math.max(p.width / film.videoWidth, bh / film.videoHeight), dw = film.videoWidth * s, dh = film.videoHeight * s;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.drawImage(film, (p.width - dw) / 2, (bh - dh) / 2, dw, dh);
+    };
+    // the film plays while the strip or the film itself is near the screen (it has no data-loop of its own)
+    const near = new Set(), io2 = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target));
+      on = near.has(peek);
+      if (near.size) {
+        if (film.preload === 'none') { film.preload = 'auto'; film.load(); }
+        film.play().catch(() => {}); if (on && !raf) raf = requestAnimationFrame(draw);
+      } else film.pause();
+    }, { rootMargin: '200px' });
+    io2.observe(peek); io2.observe(film);
+  }
 
   // "0K → 245K" drawn as a pixel grid in lava red, counting up once
   function count(cv) {

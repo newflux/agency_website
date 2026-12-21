@@ -169,8 +169,8 @@ h2 em, h3 em { font-family: var(--serif); font-style: italic; }
 /* one picture across the seam: the strip shows the top 13vh of a frame 13vh taller than the screen, and the reel
    below shows the rest of that same frame, so when the pin lets go the two meet as one film (kept in time in site.js) */
 .how__peek { overflow: hidden; }
-.how__peek video, .reel--open .reel__media { height: calc(100vh + 13vh); height: calc(100svh + 13vh); object-fit: cover; }
-.how__peek video { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; }
+.reel--open .reel__media { height: calc(100vh + 13vh); height: calc(100svh + 13vh); object-fit: cover; }
+.how__peek canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }   /* the film's frame, painted by site.js */
 .reel--open .reel__media { top: -13vh; bottom: auto; }
 .how__peek { isolation: isolate; }
 .how__peek span:last-child { font-size: 13px; opacity: .7; }
@@ -396,7 +396,6 @@ h2 em, h3 em { font-family: var(--serif); font-style: italic; }
   .how__num { font-size: 11vh; }
   .how__name { font-size: 2.6vh; }
   .how__peek { height: 9vh; padding: 0 24px; }
-  .how__peek video { height: 100%; }
   .reel--open { height: auto; }
   .reel--open .reel__stage { position: relative; height: auto; overflow: visible; }
   .reel--open .reel__frame { position: relative; display: flex; flex-direction: column; padding: 12vh 0 10vh; }
