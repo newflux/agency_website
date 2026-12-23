@@ -235,7 +235,7 @@ def contact_lines():
     # profiles as icons in one row (marks from Simple Icons, CC0)
     icons = [(LINKEDIN, 'LinkedIn', 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'),
              (X, 'X', 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z')]
-    row = ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg></a>' for u, n, d in icons if u)
+    row = ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="{d}"/></svg></a>' for u, n, d in icons if u)
     if row: out.append(f'<span class="socials">{row}</span>')
     return out
 
@@ -666,3 +666,13 @@ page('404/', '', f'Page not found · {STUDIO}', 'This page does not exist.',
 <p>The page you were looking for has moved or never existed.</p>
 <p><a class="btn-line" href="/">Back to the home page →</a></p></div>''', ask=False)
 os.replace(ROOT + '404/index.html', ROOT + '404.html'); os.rmdir(ROOT + '404')
+
+# cache-busting: every page links our CSS/JS with a fingerprint of the file, so a deploy never pairs new pages with a
+# stylesheet or script the browser kept from before
+import hashlib, glob
+fp = {os.path.basename(f): hashlib.md5(open(f, 'rb').read()).hexdigest()[:8] for f in glob.glob(ROOT + '*.css') + glob.glob(ROOT + '*.js')}
+for f in glob.glob(ROOT + '**/*.html', recursive=True):
+    if any(k in f.replace('\\', '/') for k in ('/fallback/', '/tools/')): continue
+    h = open(f, encoding='utf-8').read()
+    n = re.sub(r'((?:href|src)="/?)([\w-]+\.(?:css|js))(?:\?v=\w+)?"', lambda m: f'{m[1]}{m[2]}?v={fp[m[2]]}"' if m[2] in fp else m[0], h)
+    if n != h: open(f, 'w', encoding='utf-8', newline='').write(n)
