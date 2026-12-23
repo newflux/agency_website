@@ -11,7 +11,7 @@ EMAIL = 'hello@srimohini.com'
 WHATSAPP = ''                            # digits with country code, e.g. 91XXXXXXXXXX; the WhatsApp line shows once set
 INSTAGRAM = ''
 LINKEDIN = 'https://www.linkedin.com/in/tushar-satish-8b1bab195/'
-X = ''                                   # the X (Twitter) profile, once there is one
+X = 'https://x.com/SriMohiniStudio'
 PRICE_FROM = ''                          # e.g. '₹50,000'; the 'projects usually start from' line shows once set
 SITE = 'https://srimohini.com'   # the live address: canonical links, sitemap and robots use it
 
@@ -232,8 +232,11 @@ def contact_lines():
     out = [f'<a href="mailto:{EMAIL}">{EMAIL}</a>']
     if WHATSAPP: out.append(f'<a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp ↗</a>')
     if INSTAGRAM: out.append(f'<a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a>')
-    if LINKEDIN: out.append(f'<a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>')
-    if X: out.append(f'<a href="{X}" target="_blank" rel="noopener">X ↗</a>')
+    # profiles as icons in one row (marks from Simple Icons, CC0)
+    icons = [(LINKEDIN, 'LinkedIn', 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'),
+             (X, 'X', 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z')]
+    row = ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg></a>' for u, n, d in icons if u)
+    if row: out.append(f'<span class="socials">{row}</span>')
     return out
 
 def menu(here):

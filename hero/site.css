@@ -386,3 +386,9 @@ a:hover .arr--out { transform: translate(3px, -3px); }
 /* a credit line under stock photos */
 .credit { font-size: 12px; opacity: .5; margin-top: 10px; }
 .credit--seq { margin: -12vh 0 12vh; }
+
+/* social profiles: icons in a row (footer, contact page) */
+.socials { display: inline-flex; gap: 14px; vertical-align: middle; }
+.socials a, .foot__cols .socials a, .contact-side .socials a { display: inline-flex; width: 20px; height: 20px; background: none; opacity: .85; }
+.socials a:hover { opacity: 1; color: var(--red); }
+.socials svg { width: 100%; height: 100%; fill: currentColor; }
